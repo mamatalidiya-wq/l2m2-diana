@@ -18,8 +18,7 @@ class BazarchikApp extends StatelessWidget {
         colorSchemeSeed: AppColors.green,
         scaffoldBackgroundColor: AppColors.background,
       ),
-      home:    const  HomeScreen()  ,
+      home: const HomeScreen(),
     );
   }
 }
-

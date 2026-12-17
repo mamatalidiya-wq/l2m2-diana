@@ -3,9 +3,5 @@ class Product {
   final double price;
   final String emoji;
 
-  const Product({
-    required this.name,
-    required this.price,
-    required this.emoji,
-  });
+  const Product({required this.name, required this.price, required this.emoji});
 }

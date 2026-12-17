@@ -66,9 +66,12 @@ class _ProductCardState extends State<ProductCard> {
                   decoration: BoxDecoration(
                     color: AppColors.mint,
                     borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    product.emoji,
+                    style: const TextStyle(fontSize: 40),
+                  ),
                 ),
-                child: Text(product.emoji, style: const TextStyle(fontSize: 40),),
-              )
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -105,12 +108,11 @@ class _ProductCardState extends State<ProductCard> {
                       ],
                     ),
                   ],
-                )
-                )
-
+                ),
+              ),
             ],
           ),
-          ),
+        ),
       ),
     );
   }

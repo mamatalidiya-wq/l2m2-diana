@@ -22,11 +22,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         body: const TabBarView(
-          children: [
-            ProductsTab(),
-            PromoTab(),
-            AboutTab(),
-          ],
+          children: [ProductsTab(), PromoTab(), AboutTab()],
         ),
       ),
     );

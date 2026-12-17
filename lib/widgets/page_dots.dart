@@ -5,14 +5,14 @@ class PageDots extends StatelessWidget {
   const PageDots({super.key, required this.count, required this.current});
 
   final int count;
-  final current;
+  final int current;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        for(var i = 0; i < count; i++)
+        for (var i = 0; i < count; i++)
           AnimatedContainer(
             duration: const Duration(milliseconds: 500),
             margin: const EdgeInsets.all(4),
