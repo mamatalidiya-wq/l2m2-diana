@@ -8,21 +8,21 @@ const _slides = [
     title: "Скидка 20%",
     description: "Фрукты со скидкой 20%",
     text: "Любимые фрукты по вкусным ценам!",
-    color: AppColors.green,
+    color: AppColors.pink,
   ),
 
   PromoSlide(
     title: "Скидка 30%",
     description: "-30% на все овощи",
     text: "Витамины и польза каждый день!",
-    color: AppColors.mint,
+    color: AppColors.lavender,
   ),
 
   PromoSlide(
     title: "Скидка 40%",
     description: "На молочные продукты 40% скидки",
     text: "Натуральные молочные продукты по выгодным ценам",
-    color: AppColors.red,
+    color: AppColors.mint,
   ),
 ];
 

@@ -13,8 +13,16 @@ class HomeScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Базарчик'),
-          bottom: const TabBar(
-            tabs: [
+          bottom: TabBar(
+            indicator: BoxDecoration(
+              color: Colors.pink.shade100,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            indicatorSize: TabBarIndicatorSize.tab,
+            dividerColor: Colors.transparent,
+            labelColor: Colors.black,
+            unselectedLabelColor: Colors.grey,
+            tabs: const [
               Tab(icon: Icon(Icons.shopping_basket), text: 'Товары'),
               Tab(icon: Icon(Icons.local_offer), text: 'Акции'),
               Tab(icon: Icon(Icons.info_outline), text: 'О нас'),

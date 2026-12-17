@@ -22,8 +22,8 @@ class PageDots extends StatelessWidget {
               color: i == current ? AppColors.green : AppColors.grey,
               borderRadius: BorderRadius.circular(4),
             ),
-            )
-      ]
+          ),
+      ],
     );
   }
 }
