@@ -67,7 +67,7 @@ class _ProductCardState extends State<ProductCard> {
                     color: AppColors.mint,
                     borderRadius: BorderRadius.circular(16),
                 ),
-                child: Text(product.description, style: const TextStyle(fontSize: 12),),
+                child: Text(product.emoji, style: const TextStyle(fontSize: 40),),
               )
               ),
               const SizedBox(width: 12),
