@@ -9,15 +9,15 @@ class AboutTab extends StatelessWidget {
       padding: EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Section(
-          titile: "About Us",
+          title: "About Us",
           text: "We are a team of passionate developers dedicated to creating amazing apps.",
         ),
         _Section(
-          titile: "Our Mission",
+          title: "Our Mission",
           text: "Our mission is to provide the best user experience possible with our innovative solutions.",
         ),
         _Section(
-          titile: "Contact Us",
+          title: "Contact Us",
           text: "Feel free to reach out to us at contact@example.com.",
         ),
       ]),
@@ -26,9 +26,9 @@ class AboutTab extends StatelessWidget {
 }
 
 class _Section extends StatelessWidget {
-  const _Section({required this.titile, required this.text});
+  const _Section({required this.title, required this.text});
 
-  final String titile;
+  final String title;
   final String text;
 
   @override
@@ -37,7 +37,7 @@ class _Section extends StatelessWidget {
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, 
     children: [
       Text(
-        titile,
+        title,
         style: const TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.bold,
