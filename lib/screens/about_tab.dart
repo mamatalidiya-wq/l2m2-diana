@@ -9,16 +9,16 @@ class AboutTab extends StatelessWidget {
       padding: EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Section(
-          title: "About Us",
-          text: "We are a team of passionate developers dedicated to creating amazing apps.",
+          title: "о нас",
+          text: "Наш магазин предлагает свежие фрукты, овощи и молочные продукты по доступным ценам.",
         ),
         _Section(
-          title: "Our Mission",
-          text: "Our mission is to provide the best user experience possible with our innovative solutions.",
+          title: "Наша цель",
+          text: "Мы стремимся обеспечить наших покупателей  свежими и качественными продуктами. ",
         ),
         _Section(
-          title: "Contact Us",
-          text: "Feel free to reach out to us at contact@example.com.",
+          title: "Контакты",
+          text: "Если у вас есть вопросы свяжитесь с нами )",
         ),
       ]),
     );
