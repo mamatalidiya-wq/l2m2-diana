@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:l2m2/theme/app_colors.dart';
 import 'package:l2m2/widgets/app_input.dart';
-
+import 'package:l2m2/data/auth.dart';
+import 'package:l2m2/models/user.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -45,13 +46,29 @@ class RegisterScreen extends StatefulWidget {
      if (! password.contains(RegExp(r'[0-9]'))) return "Добавьте цифры";
     return null;
   }
-  void _submit() {
-  if (_formKey.currentState!.validate()) {
+ void _submit() {
+  if (!_formKey.currentState!.validate()) return;
+
+  final user = User(
+    name: _nameController.text.trim(),
+    email: _emailController.text.trim(),
+    phone: '',
+    password: _passwordController.text,
+  );
+
+  if (Auth.register(user)) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Регистрация прошла успешно! Добро пожаловать, ${_nameController.text}',
+          'Регистрация прошла успешно! Добро пожаловать, ${user.name}',
         ),
+      ),
+    );
+    Navigator.pop(context);
+  } else {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Такой email уже зарегистрирован'),
       ),
     );
   }
@@ -90,6 +107,7 @@ class RegisterScreen extends StatefulWidget {
           icon: Icons.lock, 
           controller: _passwordController,
           validator: _validatePassword,
+          isPassword: true,
           ),
           SizedBox(height: 20),
           FilledButton(

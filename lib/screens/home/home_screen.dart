@@ -3,6 +3,7 @@ import 'package:l2m2/screens/home/about_tab.dart';
 import 'package:l2m2/screens/home/products_tab.dart';
 import 'package:l2m2/screens/home/promo_tab.dart';
 import 'package:l2m2/screens/register/register_screen.dart';
+import 'package:l2m2/screens/register/login_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -21,7 +22,7 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const RegisterScreen()
+                    builder: (context) => LoginScreen (),
                     ),
                   );
               }
