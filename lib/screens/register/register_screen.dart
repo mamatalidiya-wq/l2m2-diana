@@ -4,6 +4,7 @@ import 'package:l2m2/widgets/app_input.dart';
 import 'package:l2m2/data/auth.dart';
 import 'package:l2m2/models/user.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:l2m2/screens/register/terms_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -104,10 +105,22 @@ class RegisterScreen extends StatefulWidget {
     );
   }
 }
-  void _openTerms(){
-    ScaffoldMessenger.of(context)
-      .showSnackBar(const SnackBar(content: Text('Здесь откроются условия')));
+  Future<void> _openTerms() async {
+  final result = await Navigator.push<bool>(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const TermsScreen(),
+    ),
+  );
+
+  if (!mounted) return;
+
+  if (result == true) {
+    setState(() {
+      _acceptedTerms = true;
+    });
   }
+}
  
   @override
   Widget build(BuildContext context) {
