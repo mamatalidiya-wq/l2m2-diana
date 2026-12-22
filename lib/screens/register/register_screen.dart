@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:l2m2/theme/app_colors.dart';
+import 'package:l2m2/widgets/app_input.dart';
+
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState ();
+  }
+  class _RegisterScreenState extends State<RegisterScreen> {
+    final _formKey = GlobalKey<FormState>();
+    final _nameController = TextEditingController();
+    final _emailController = TextEditingController();
+    final _passwordController = TextEditingController();
+     
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose(); 
+  }
+   String ? _validateName(String? value){
+    final name  = (value ?? '').trim();
+    if(name .isEmpty) return "Введите имя";
+    return null;
+  }
+  String? _validateEmail(String? value) {
+  final email = (value ?? '').trim();
+  if (email.isEmpty) return 'Введите email';
+  final pattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+  if (!pattern.hasMatch(email)) return 'Неправильный email';
+  return null;
+}
+  String ? _validatePassword(String? value){
+    final password = (value ?? " ");
+    if(password.isEmpty) return "Придумайте пароль";
+    if (password.contains(" ")) return "Пароль без пробелов";
+    if (password.length < 8) return "Минимум 8 символов";
+    if (! password.contains(RegExp(r'[A-Za-z]'))) return "Добавьте латинскую букву";
+     if (! password.contains(RegExp(r'[0-9]'))) return "Добавьте цифры";
+    return null;
+  }
+  void _submit() {
+  if (_formKey.currentState!.validate()) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Регистрация прошла успешно! Добро пожаловать, ${_nameController.text}',
+        ),
+      ),
+    );
+  }
+}
+  void _openTerms(){
+    ScaffoldMessenger.of(context)
+      .showSnackBar(const SnackBar(content: Text('Здесь откроются условия')));
+  }
+ 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Регистрация'),),
+      body: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          children:[
+         AppInput(
+          label: 'Имя',
+          icon: Icons.person,
+          controller: _nameController,
+          validator: _validateName,
+),
+          SizedBox(height: 12 ),
+          AppInput(label: 'Email', 
+          icon: Icons.email, 
+          controller: _emailController,
+          validator: _validateEmail,),
+
+          SizedBox(height: 12 ),
+
+          AppInput(
+          label: 'Password', 
+          icon: Icons.lock, 
+          controller: _passwordController,
+          validator: _validatePassword,
+          ),
+          SizedBox(height: 20),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.mint,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18)
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 16,horizontal: 32),
+            ),
+            onPressed: _submit, 
+            child: const Text('Зарегистрироваться', style: TextStyle(color: Colors.white),),),
+            RichText(text: TextSpan(
+              style: const TextStyle(color: AppColors.dark,fontSize: 14),
+              children: [
+                const WidgetSpan(child: Icon(Icons.lock, size:  16, color: AppColors.green),
+                ),
+                const TextSpan(text: 'Нажимая кнопку , вы принимаете '),
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.baseline,
+                  baseline: TextBaseline.alphabetic,
+                  child: GestureDetector(
+                    onTap: _openTerms,
+                    child: Text(
+                      'условия',
+                      style: TextStyle(color : AppColors.green, fontWeight: FontWeight.bold),
+                    )
+                  )
+                )
+              ]
+            ))
+        ],
+      ),
+      )
+    ),
+    );
+  }
+
+ }

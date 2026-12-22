@@ -73,19 +73,10 @@ class _ProductCardState extends State<ProductCard> {
                   children: [
                     GestureDetector(
                       onDoubleTap: _toggleLike,
-                      child: Container(
-                        width: 90,
-                        height: 90,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AppColors.lavender,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
                         child: Text(
                           product.emoji,
-                          style: const TextStyle(fontSize: 40),
+                          style: const TextStyle(fontSize: 120),
                         ),
-                      ),
                     ),
                     const SizedBox(height: 12),
                     Expanded(
@@ -95,7 +86,7 @@ class _ProductCardState extends State<ProductCard> {
                           Text(
                             product.name,
                             style: const TextStyle(
-                              fontSize: 18,
+                              fontSize: 40,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -103,7 +94,7 @@ class _ProductCardState extends State<ProductCard> {
                           Text(
                             '${product.price.toStringAsFixed(0)} сом',
                             style: const TextStyle(
-                              fontSize: 16,
+                              fontSize: 26,
                               color: AppColors.green,
                             ),
                           ),

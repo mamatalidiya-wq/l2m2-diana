@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:l2m2/screens/about_tab.dart';
-import 'package:l2m2/screens/products_tab.dart';
-import 'package:l2m2/screens/promo_tab.dart';
+import 'package:l2m2/screens/home/about_tab.dart';
+import 'package:l2m2/screens/home/products_tab.dart';
+import 'package:l2m2/screens/home/promo_tab.dart';
+import 'package:l2m2/screens/register/register_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -13,6 +14,19 @@ class HomeScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Базарчик'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.person_2_outlined),
+              onPressed: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RegisterScreen()
+                    ),
+                  );
+              }
+            ),
+          ],
           bottom: TabBar(
             indicator: BoxDecoration(
               color: Colors.pink.shade100,
@@ -33,6 +47,6 @@ class HomeScreen extends StatelessWidget {
           children: [ProductsTab(), PromoTab(), AboutTab()],
         ),
       ),
-    );
+      );
   }
 }
