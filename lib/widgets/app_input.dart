@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:l2m2/theme/app_colors.dart';
+import 'package:flutter/services.dart';
 
 class AppInput extends StatefulWidget {
   final String label;
@@ -7,6 +8,7 @@ class AppInput extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final bool isPassword;
+  final List<TextInputFormatter>? inputFormatters;
 
   const AppInput({
     super.key,
@@ -14,7 +16,8 @@ class AppInput extends StatefulWidget {
     required this.icon,
     required this.controller,
     this.validator,
-    this.isPassword = false,
+    this.isPassword = false,  
+    this.inputFormatters,
   });
 
   @override
@@ -33,6 +36,7 @@ class _AppInputState extends State<AppInput> {
       child: TextFormField(
         controller: widget.controller,
         validator: widget.validator,
+        inputFormatters: widget.inputFormatters,
         obscureText: widget.isPassword && _hidePassword,
         decoration: InputDecoration(
           labelText: widget.label,

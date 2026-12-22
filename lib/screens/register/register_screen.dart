@@ -3,6 +3,7 @@ import 'package:l2m2/theme/app_colors.dart';
 import 'package:l2m2/widgets/app_input.dart';
 import 'package:l2m2/data/auth.dart';
 import 'package:l2m2/models/user.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -18,6 +19,13 @@ class RegisterScreen extends StatefulWidget {
     final _emailController = TextEditingController();
     final _passwordController = TextEditingController();
     final _ConfirmPasswordController = TextEditingController();
+    final _phoneController = TextEditingController();
+    bool _acceptedTerms = false;
+
+    final _phoneMask = MaskTextInputFormatter(
+      mask: '+996 (###) ##-##-##',
+      filter: {'#': RegExp(r'[0-9]')},
+);
      
   @override
   void dispose() {
@@ -25,6 +33,7 @@ class RegisterScreen extends StatefulWidget {
     _emailController.dispose();
     _passwordController.dispose();
     _ConfirmPasswordController.dispose();
+    _phoneController.dispose();
     super.dispose(); 
   }
    String ? _validateName(String? value){
@@ -54,13 +63,27 @@ class RegisterScreen extends StatefulWidget {
   }
   return null;
 }
+  String? _validatePhone(String? value) {
+  if (!_phoneMask.isFill()) {
+    return 'Введите номер полностью';
+  }
+  return null;
+}
  void _submit() {
   if (!_formKey.currentState!.validate()) return;
+  if (!_acceptedTerms) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(
+      content: Text('Примите условия регистрации'),
+    ),
+  );
+  return;
+}
 
   final user = User(
     name: _nameController.text.trim(),
     email: _emailController.text.trim(),
-    phone: '',
+    phone: _phoneMask.getMaskedText(),
     password: _passwordController.text,
   );
 
@@ -108,6 +131,14 @@ class RegisterScreen extends StatefulWidget {
           controller: _emailController,
           validator: _validateEmail,),
 
+          const SizedBox(height: 12),
+          AppInput(
+            label: 'Номер телефона',
+            icon: Icons.phone,
+            controller: _phoneController,
+            validator: _validatePhone,
+            inputFormatters: [_phoneMask],),
+
           SizedBox(height: 12 ),
 
           AppInput(
@@ -126,8 +157,18 @@ class RegisterScreen extends StatefulWidget {
               validator: _validateConfirmPassword,
               isPassword: true,),
 
-const SizedBox(height: 20),
           SizedBox(height: 20),
+          CheckboxListTile(
+            title: const Text('Я принимаю условия'),
+            value: _acceptedTerms,
+            activeColor: AppColors.mint,
+            controlAffinity: ListTileControlAffinity.leading,
+            onChanged: (value) {
+            setState(() {
+            _acceptedTerms = value ?? false;
+      });
+  },
+),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.mint,
