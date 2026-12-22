@@ -17,12 +17,14 @@ class RegisterScreen extends StatefulWidget {
     final _nameController = TextEditingController();
     final _emailController = TextEditingController();
     final _passwordController = TextEditingController();
+    final _ConfirmPasswordController = TextEditingController();
      
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _ConfirmPasswordController.dispose();
     super.dispose(); 
   }
    String ? _validateName(String? value){
@@ -46,6 +48,12 @@ class RegisterScreen extends StatefulWidget {
      if (! password.contains(RegExp(r'[0-9]'))) return "Добавьте цифры";
     return null;
   }
+    String? _validateConfirmPassword(String? value) {
+  if (value != _passwordController.text) {
+    return 'Пароли не совпадают';
+  }
+  return null;
+}
  void _submit() {
   if (!_formKey.currentState!.validate()) return;
 
@@ -103,12 +111,22 @@ class RegisterScreen extends StatefulWidget {
           SizedBox(height: 12 ),
 
           AppInput(
-          label: 'Password', 
-          icon: Icons.lock, 
-          controller: _passwordController,
-          validator: _validatePassword,
-          isPassword: true,
-          ),
+            label: 'Password',
+            icon: Icons.lock,
+            controller: _passwordController,
+            validator: _validatePassword,
+            isPassword: true,),
+
+            const SizedBox(height: 12),
+
+            AppInput(
+              label: 'Повторите пароль',
+              icon: Icons.lock,
+              controller: _ConfirmPasswordController,
+              validator: _validateConfirmPassword,
+              isPassword: true,),
+
+const SizedBox(height: 20),
           SizedBox(height: 20),
           FilledButton(
             style: FilledButton.styleFrom(
